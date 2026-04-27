@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Hari Ulang Tahun!</title>
+    <style>
+        /* Tema Biru */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #a2d2ff, #bde0fe);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #0077b6;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #023e8a;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 100px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #4cc9f0;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f72585;
+            color: white;
+            position: absolute;
+        }
+
+        /* Musik kontrol sederhana */
+        .music-control {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung audio.
+    </audio>
+
+    <div class="container">
+        <h1>Selamat Hari Ulang Tahun! 🎂</h1>
+        <p>Mau kah kamu memberikan aku hadiah? 🎁</p>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="tunjukkanPesan()">Mau!</button>
+            <button id="noBtn" onmouseover="pindahTombol()" onclick="pindahTombol()">Nggak</button>
+        </div>
+
+        <div class="music-control">
+            (Klik di mana saja untuk mulai musik)
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const music = document.getElementById('bgMusic');
+        let ukuranYes = 1;
+
+        // Memulai musik saat ada interaksi pertama
+        document.body.addEventListener('click', () => {
+            music.play();
+        }, { once: true });
+
+        function pindahTombol() {
+            // Logika pindah posisi acak (atas, kanan, bawah, kiri)
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Membuat tombol "Yes" membesar setiap kali "No" didekati
+            ukuranYes += 0.3;
+            yesBtn.style.transform = `scale(${ukuranYes})`;
+            
+            // Tambah sedikit margin agar tidak tertutup tombol No
+            yesBtn.style.zIndex = "100";
+        }
+
+        function tunjukkanPesan() {
+            alert("Yeayy! Terima kasih banyak ya! Ditunggu hadiahnya! 💙✨");
+            // Reset ukuran jika ingin main lagi
+            ukuranYes = 1;
+            yesBtn.style.transform = `scale(1)`;
+        }
+    </script>
+</body>
+</html>
